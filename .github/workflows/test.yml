@@ -1,0 +1,71 @@
+name: Test (selftest + semver)
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install minimal deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-core.txt
+
+      - name: SemVer check
+        run: |
+          python - <<'PY'
+          import json, re, sys
+          from pathlib import Path
+          v = json.loads(Path("version.json").read_text(encoding="utf-8"))["version"]
+          assert re.match(r"^\d+\.\d+\.\d+", v), v
+          print("version", v)
+          sys.path.insert(0, "scripts/python")
+          from semver_util import parse, compare
+          parse(v)
+          assert compare(v, "0.0.0") >= 0
+          print("semver OK")
+          PY
+
+      - name: Selftest
+        run: |
+          export PYTHONPATH="${GITHUB_WORKSPACE}/scripts/python"
+          python scripts/python/selftest.py
+
+      - name: Syntax scan
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          root = Path("scripts/python")
+          bad = []
+          for f in root.glob("*.py"):
+              try:
+                  ast.parse(f.read_text(encoding="utf-8"))
+              except SyntaxError as e:
+                  bad.append(f"{f.name}:{e.lineno}")
+          if bad:
+              raise SystemExit("syntax errors: " + ", ".join(bad))
+          print("syntax OK", len(list(root.glob('*.py'))), "files")
+          PY
+
+      - name: Required files
+        run: |
+          for f in CHAT.bat RUN_GUI.bat installer/GGUF-Runner.nsi scripts/python/app_hub.py requirements-core.txt version.json; do
+            test -f "$f" || { echo "missing $f"; exit 1; }
+          done
+          echo "required files OK"
