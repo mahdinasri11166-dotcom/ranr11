@@ -1,5 +1,8 @@
 name: Build NSIS Setup EXE (Full Offline Win7-11)
 
+# Offline installer: embed Python 3.11 + 3.8, wheels, tkinter, llama-server
+# Team: توسعه نو
+
 on:
   push:
     branches: [ main, master ]
