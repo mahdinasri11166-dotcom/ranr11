@@ -1,0 +1,2 @@
+# Inference (Windows 10/11) — prefer CPU wheel from abetlen
+llama-cpp-python>=0.2.90

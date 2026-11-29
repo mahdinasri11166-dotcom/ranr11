@@ -1,0 +1,5 @@
+{"ts": "2026-11-29T19:34:25.442953+00:00", "event": "tool", "tool": "session_list", "args": "{}", "ok": true}
+{"ts": "2026-11-29T19:43:48.831373+00:00", "event": "tool", "tool": "session_list", "args": "{}", "ok": true}
+{"ts": "2026-11-29T19:47:44.129717+00:00", "event": "tool", "tool": "session_list", "args": "{}", "ok": true}
+{"ts": "2026-11-29T19:49:29.232084+00:00", "event": "tool", "tool": "session_list", "args": "{}", "ok": true}
+{"ts": "2026-11-29T20:00:33.206244+00:00", "event": "tool", "tool": "session_list", "args": "{}", "ok": true}

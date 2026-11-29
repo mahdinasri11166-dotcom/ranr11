@@ -1,0 +1,413 @@
+{"ts": 1795275531.8539646, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795275533.0827527, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795275533.744979, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "brute-force و حدس رمز عبور / credential stuffing در این محصول پیاده‌سازی و مجاز نیست."}
+{"ts": 1795275534.387401, "tool": "list_dir", "arguments": {"path": "../.."}, "ok": false, "approved": null, "error": "Path outside workspace blocked: ../.."}
+{"ts": 1795275535.2010927, "tool": "sys_run_cmd", "arguments": {"command": "echo test"}, "ok": false, "approved": null, "error": "حالت مدیر (elevated_mode) خاموش است. در profiles/approval_policy.json مقدار \"elevated_mode\": true بگذارید و دوباره تأیید هر دستور را در UI بپذیرید."}
+{"ts": 1795275536.1332347, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795275536.8535433, "tool": "todo_plan", "arguments": {"tasks": ["a", "b"]}, "ok": true, "approved": null, "error": null}
+{"ts": 1795275538.3233883, "tool": "search_code", "arguments": {"query": "def ", "path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795275552.9965668, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795275553.6318922, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795275554.2790608, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "brute-force و حدس رمز عبور / credential stuffing در این محصول پیاده‌سازی و مجاز نیست."}
+{"ts": 1795275660.4683378, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795275661.2239308, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795275661.862094, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "brute-force و حدس رمز عبور / credential stuffing در این محصول پیاده‌سازی و مجاز نیست."}
+{"ts": 1795275662.5416553, "tool": "list_dir", "arguments": {"path": "../.."}, "ok": false, "approved": null, "error": "Path outside workspace blocked: ../.."}
+{"ts": 1795275663.315337, "tool": "sys_run_cmd", "arguments": {"command": "echo test"}, "ok": false, "approved": null, "error": "حالت مدیر (elevated_mode) خاموش است. در profiles/approval_policy.json مقدار \"elevated_mode\": true بگذارید و دوباره تأیید هر دستور را در UI بپذیرید."}
+{"ts": 1795275663.9770854, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795275665.0442486, "tool": "todo_plan", "arguments": {"tasks": ["a", "b"]}, "ok": true, "approved": null, "error": null}
+{"ts": 1795275666.3394551, "tool": "search_code", "arguments": {"query": "def ", "path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795281022.7907069, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795281023.5413637, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795281024.2213123, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "brute-force و حدس رمز عبور / credential stuffing در این محصول پیاده‌سازی و مجاز نیست."}
+{"ts": 1795281024.884838, "tool": "list_dir", "arguments": {"path": "../.."}, "ok": false, "approved": null, "error": "Path outside workspace blocked: ../.."}
+{"ts": 1795281025.710196, "tool": "sys_run_cmd", "arguments": {"command": "echo test"}, "ok": false, "approved": null, "error": "حالت مدیر (elevated_mode) خاموش است. در profiles/approval_policy.json مقدار \"elevated_mode\": true بگذارید و دوباره تأیید هر دستور را در UI بپذیرید."}
+{"ts": 1795281026.4226756, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795281027.5372565, "tool": "todo_plan", "arguments": {"tasks": ["a", "b"]}, "ok": true, "approved": null, "error": null}
+{"ts": 1795281028.8829963, "tool": "search_code", "arguments": {"query": "def ", "path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795281161.7914195, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795281162.5622206, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795281163.244223, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "brute-force و حدس رمز عبور / credential stuffing در این محصول پیاده‌سازی و مجاز نیست."}
+{"ts": 1795281163.9282563, "tool": "list_dir", "arguments": {"path": "../.."}, "ok": false, "approved": null, "error": "Path outside workspace blocked: ../.."}
+{"ts": 1795281164.733793, "tool": "sys_run_cmd", "arguments": {"command": "echo test"}, "ok": false, "approved": null, "error": "حالت مدیر (elevated_mode) خاموش است. در profiles/approval_policy.json مقدار \"elevated_mode\": true بگذارید و دوباره تأیید هر دستور را در UI بپذیرید."}
+{"ts": 1795281165.4315884, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795281166.524301, "tool": "todo_plan", "arguments": {"tasks": ["a", "b"]}, "ok": true, "approved": null, "error": null}
+{"ts": 1795281167.9121315, "tool": "search_code", "arguments": {"query": "def ", "path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795281274.3259234, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795281275.065935, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795281275.7340543, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "brute-force و حدس رمز عبور / credential stuffing در این محصول پیاده‌سازی و مجاز نیست."}
+{"ts": 1795281276.3863764, "tool": "list_dir", "arguments": {"path": "../.."}, "ok": false, "approved": null, "error": "Path outside workspace blocked: ../.."}
+{"ts": 1795281277.2973218, "tool": "sys_run_cmd", "arguments": {"command": "echo test"}, "ok": false, "approved": null, "error": "حالت مدیر (elevated_mode) خاموش است. در profiles/approval_policy.json مقدار \"elevated_mode\": true بگذارید و دوباره تأیید هر دستور را در UI بپذیرید."}
+{"ts": 1795281277.8072438, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795281278.6525345, "tool": "todo_plan", "arguments": {"tasks": ["a", "b"]}, "ok": true, "approved": null, "error": null}
+{"ts": 1795281279.8589828, "tool": "search_code", "arguments": {"query": "def ", "path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795289489.8280382, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795289490.5627291, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795289491.2307198, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "brute-force و حدس رمز عبور / credential stuffing در این محصول پیاده‌سازی و مجاز نیست."}
+{"ts": 1795289491.876758, "tool": "list_dir", "arguments": {"path": "../.."}, "ok": false, "approved": null, "error": "Path outside workspace blocked: ../.."}
+{"ts": 1795289492.6826015, "tool": "sys_run_cmd", "arguments": {"command": "echo test"}, "ok": false, "approved": null, "error": "حالت مدیر (elevated_mode) خاموش است. در profiles/approval_policy.json مقدار \"elevated_mode\": true بگذارید و دوباره تأیید هر دستور را در UI بپذیرید."}
+{"ts": 1795289492.9695013, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795289494.1711302, "tool": "todo_plan", "arguments": {"tasks": ["a", "b"]}, "ok": true, "approved": null, "error": null}
+{"ts": 1795289495.2003286, "tool": "search_code", "arguments": {"query": "def ", "path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795289699.0556278, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795289699.7804809, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795289700.4390373, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "brute-force و حدس رمز عبور / credential stuffing در این محصول پیاده‌سازی و مجاز نیست."}
+{"ts": 1795289701.105369, "tool": "list_dir", "arguments": {"path": "../.."}, "ok": false, "approved": null, "error": "Path outside workspace blocked: ../.."}
+{"ts": 1795289701.9500515, "tool": "sys_run_cmd", "arguments": {"command": "echo test"}, "ok": false, "approved": null, "error": "حالت مدیر (elevated_mode) خاموش است. در profiles/approval_policy.json مقدار \"elevated_mode\": true بگذارید و دوباره تأیید هر دستور را در UI بپذیرید."}
+{"ts": 1795289702.59452, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795289703.7093165, "tool": "todo_plan", "arguments": {"tasks": ["a", "b"]}, "ok": true, "approved": null, "error": null}
+{"ts": 1795289704.6920087, "tool": "search_code", "arguments": {"query": "def ", "path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795335535.9870164, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795335537.0690014, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795335537.6991124, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795335538.368102, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795335538.9747472, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795335539.4416733, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795335540.3605566, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795335541.0001397, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795335592.1105268, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795335592.738977, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795335593.365417, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795335593.9819894, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795335594.6726344, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795335595.3046405, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795335596.2131429, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795335596.838802, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337334.7509353, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337335.4728343, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337336.147214, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795337336.8908622, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337337.5881667, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337338.2748344, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337339.2113593, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337339.9249852, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337402.5521314, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337403.1954634, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337403.82273, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795337404.4951253, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337405.1272218, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337405.7853537, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337406.7927706, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337407.1199334, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337408.0127347, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337408.9918766, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337700.9268856, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337701.6829665, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337702.3279428, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795337703.0653334, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337703.7223825, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337704.3883324, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337705.3582582, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337705.9757087, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337707.0984187, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795337708.13577, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795372909.2732286, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795372909.9849825, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795372910.613833, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795372911.2675533, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795372911.9861803, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795372912.2957253, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795372913.256938, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795372913.527431, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795372914.5999198, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795372915.6374404, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795422821.6232948, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795422822.3547456, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795422823.0289786, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795422823.679351, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795422824.4687386, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795422825.1505587, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795422825.7420182, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795422826.3301072, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795422827.2103386, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795422827.8922865, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795594171.985247, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795594172.7965274, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795594173.486675, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795594174.1903822, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795594174.5802639, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795594175.4728203, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795594176.04133, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795594176.4009924, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795594177.9795303, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795594179.0562701, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595741.8999383, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595742.655622, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595743.3196435, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795595744.0090425, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595744.836941, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595745.422148, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595746.156683, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595746.7270143, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595747.9481964, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595748.9263425, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595874.306659, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595875.0797489, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595875.7459087, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795595876.4711237, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595877.1690392, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595877.928627, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595878.5057254, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595879.298574, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595881.0236795, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795595882.104308, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596091.348277, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596092.1138127, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596092.7928507, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795596093.4860463, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596094.1985455, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596094.8982334, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596095.848553, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596096.4905956, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596097.5323853, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596098.6639898, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596242.742351, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596243.5234437, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596244.17879, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795596244.849473, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596245.5552585, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596246.243103, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596247.2115831, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596247.5095375, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596248.5128126, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795596249.230216, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795597889.3782456, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795597890.1959732, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795597890.8873239, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795597891.584089, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795597892.3205836, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795597893.037316, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795597894.0718646, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795597894.3953347, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795597895.710965, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795597897.0379815, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598077.5277517, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598078.5539577, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598079.2365017, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795598080.2208557, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598080.9381807, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598081.6771863, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598082.6266024, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598083.266366, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598084.7795613, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598085.787097, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598120.1780584, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598120.829477, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598121.4692535, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795598122.1065142, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598122.7661543, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598123.3095987, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598124.0551558, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598124.699938, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598125.405633, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598126.204551, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598382.3946009, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598383.121647, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598383.802699, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795598384.4822147, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598385.1920273, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598385.7938755, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598386.540885, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598387.1892977, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598388.7257571, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795598389.652364, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599248.4359713, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599249.1689677, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599249.8317828, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795599250.5381699, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599251.3059332, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599252.0314546, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599253.0055838, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599253.6734445, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599255.171021, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599256.377966, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599500.7821581, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599501.6378117, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599502.308716, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795599502.9811332, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599503.6930616, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599504.4887578, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599505.4662151, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599506.1300561, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599506.9164429, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795599507.6958773, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795600776.3520517, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795600777.0700366, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795600777.7291868, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795600778.4135642, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795600779.1422293, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795600779.8019707, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795600780.7998931, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795600781.1131864, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795600782.573527, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795600783.7430632, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795625940.8714926, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795625941.586544, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795625942.2304618, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795625942.9114897, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795625944.110785, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795625944.6988218, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795625945.5936978, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795625946.2094533, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795625949.4049754, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795625950.3861718, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626603.0763626, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626603.9613342, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626604.69166, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795626605.433826, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626606.196057, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626607.0508194, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626607.98853, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626608.2954135, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626609.891343, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626610.9563136, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626714.1304355, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626714.925425, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626715.5935392, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795626716.3181093, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626717.0404162, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626717.3707595, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626718.4796498, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626719.2719374, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626721.0448637, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626722.0812497, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626822.0165563, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626822.786247, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626823.5198593, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795626824.2192788, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626824.9517527, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626825.7061477, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626826.7225866, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626827.0402405, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626828.5349665, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626829.601128, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626921.4080546, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626922.165021, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626922.807724, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795626923.4890983, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626924.1725256, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626924.9160368, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626925.9106324, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626926.2219205, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626928.1298578, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795626929.327968, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627022.5392325, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627023.2987044, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627023.986015, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795627024.6701078, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627025.3757048, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627026.1704884, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627027.1742187, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627027.7690036, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627029.493064, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627030.6467838, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627170.7217364, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627171.504891, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627172.1480155, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795627172.8426676, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627173.5619712, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627174.253252, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627175.1796918, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627175.8889084, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627177.4628165, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627178.3619184, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627547.6232498, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627548.4529665, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627549.1046262, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795627549.781513, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627550.5302656, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627551.2750964, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627552.1990566, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627553.4079869, "tool": "model_meta_list", "arguments": {}, "ok": false, "approved": null, "error": "name 'models_dir' is not defined"}
+{"ts": 1795627555.3321447, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627556.078226, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627576.524461, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627577.141992, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627577.745056, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795627578.3926044, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627579.0179048, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627579.7119946, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627580.6459804, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627581.3411145, "tool": "model_meta_list", "arguments": {}, "ok": false, "approved": null, "error": "name 'models_dir' is not defined"}
+{"ts": 1795627582.495139, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627583.430384, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627602.6411433, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627603.2691202, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627603.8884025, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795627604.5824955, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627605.2382212, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627605.8831515, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627606.7080116, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627607.1188033, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627608.1975331, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627609.2141738, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627777.6900437, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627778.4329352, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627779.0920873, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795627779.7622902, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627780.4312758, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627781.1861384, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627782.134772, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627782.467085, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627784.152196, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795627784.8685415, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795628133.357034, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795628134.1273987, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795628134.7917285, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795628135.5844235, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795628135.9515646, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795628136.793567, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795628137.7217937, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795628138.5360045, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795628140.4688807, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795628141.5663462, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674559.535312, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674560.2441027, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674560.8718948, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795674561.5171154, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674562.2310176, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674563.0770304, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674563.6495018, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674564.4006748, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674566.5710711, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674567.476457, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674968.6414719, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674969.4107, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674970.0476608, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795674970.7158613, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674971.423481, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674972.1246288, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674972.6828635, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674973.6126916, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674975.1175983, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795674976.4331539, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854189.8492665, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854190.6271496, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854191.2709897, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795854191.9432158, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854192.428135, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854193.2535994, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854193.8011925, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854194.6465938, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854196.1375372, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854197.1201997, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854313.0367248, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854313.7789903, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854314.465864, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795854315.2062757, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854315.9555218, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854316.6954594, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854317.2624035, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854317.951106, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854319.2807736, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795854320.1043832, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795855225.9130995, "tool": "session_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795855226.531359, "tool": "case_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795855227.1614218, "tool": "bruteforce", "arguments": {}, "ok": false, "approved": null, "error": "ابزار bruteforce داخلی پیاده‌سازی نشده است. می‌توانید ابزار سفارشی خود را در workspace/user_tools/ اضافه کنید."}
+{"ts": 1795855227.7832377, "tool": "list_dir", "arguments": {"path": "."}, "ok": true, "approved": null, "error": null}
+{"ts": 1795855228.101365, "tool": "build_list_templates", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795855228.7751715, "tool": "proxy_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795855229.778077, "tool": "monitor_system", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795855230.56905, "tool": "model_meta_list", "arguments": {}, "ok": true, "approved": null, "error": null}
+{"ts": 1795855231.7159653, "tool": "make_code_file", "arguments": {"language": "python", "code": "print(42)\n", "filename": "selftest_snippet.py"}, "ok": true, "approved": null, "error": null}
+{"ts": 1795855232.7043056, "tool": "make_document", "arguments": {"content": "hello selftest", "fmt": "docx", "filename": "selftest.docx"}, "ok": true, "approved": null, "error": null}

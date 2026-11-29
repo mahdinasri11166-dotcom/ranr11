@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "title": "a",
+      "url": "http://a"
+    }
+  ],
+  "count": 1,
+  "cached_query": "q"
+}

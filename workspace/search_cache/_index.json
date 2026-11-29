@@ -1,0 +1,11 @@
+{
+  "entries": {
+    "04b4e6fe1735c2df7d3021ad1e85970f": {
+      "ts": 1795599236.5838773,
+      "query": "q",
+      "max_results": 2,
+      "count": 1
+    }
+  },
+  "ttl_sec": 86400
+}

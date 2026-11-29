@@ -1,0 +1,3 @@
+# Elf Ranr — meta requirements (see also requirements-*.txt)
+-r requirements-core.txt
+-r requirements-inference.txt
