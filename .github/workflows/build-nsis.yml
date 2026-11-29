@@ -185,15 +185,17 @@ jobs:
               Write-Host "Fell back to modern llama-server.exe"
             }
           }
-          @"
-GGUF Runner bin/
-- llama-server.exe       preferred (Win7 build when CI succeeded)
-- llama-server-win7.exe  Amengh Win7-compatible build
-- llama-server-win10.exe official ggml CPU build (Win10+)
-
-On Windows 7 always use TCP host 127.0.0.1 (engine does this).
-Source: https://github.com/Amengh/llama.cpp-windows7
-"@ | Set-Content -Path (Join-Path $PWD "bin\README.txt") -Encoding UTF8
+          # Write README without breaking YAML indentation
+          $readme = @(
+            "GGUF Runner bin/",
+            "- llama-server.exe       preferred (Win7 build when CI succeeded)",
+            "- llama-server-win7.exe  Amengh Win7-compatible build",
+            "- llama-server-win10.exe official ggml CPU build (Win10+)",
+            "",
+            "On Windows 7 always use TCP host 127.0.0.1 (engine does this).",
+            "Source: https://github.com/Amengh/llama.cpp-windows7"
+          ) -join [Environment]::NewLine
+          Set-Content -Path (Join-Path $PWD "bin\README.txt") -Value $readme -Encoding UTF8
 
       - name: Offline Python 3.11 (Win10/11)
         shell: pwsh
@@ -256,8 +258,7 @@ Source: https://github.com/Amengh/llama.cpp-windows7
           if (-not $llp) {
             Write-Host "WARN: llama-cpp-python not in offline tree — post_install_bootstrap on user PC"
             New-Item -ItemType Directory -Force -Path (Join-Path $PWD "profiles") | Out-Null
-            "NEED_LLAMA_CPP=1" | Out-File -FilePath (Join-Path $PWD "profiles
-eed_bootstrap.flag") -Encoding ascii
+            "NEED_LLAMA_CPP=1" | Out-File -FilePath (Join-Path $PWD "profiles\need_bootstrap.flag") -Encoding ascii
           } else {
             Write-Host "llama-cpp-python OK in 3.11 offline tree"
           }
@@ -446,7 +447,6 @@ eed_bootstrap.flag") -Encoding ascii
           Write-Host ("py38 offline bytes={0:N0}" -f $sum)
           if ($sum -lt 8MB) { throw "win7 tree too small" }
 
-
       - name: Offline Argos Translate packs
         shell: pwsh
         run: |
@@ -534,7 +534,6 @@ eed_bootstrap.flag") -Encoding ascii
           Get-ChildItem -Recurse -Filter "*.pyc" -File -EA SilentlyContinue | Remove-Item -Force -EA SilentlyContinue
           # Optional: keep tools but skip huge logs
           Write-Host "payload prune done"
-
 
       - name: Verify offline payload (must ship)
         shell: pwsh
