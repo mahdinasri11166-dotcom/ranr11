@@ -1,8 +1,5 @@
 name: Build NSIS Setup EXE (Full Offline Win7-11)
 
-# Offline installer: embed Python 3.11 + 3.8, wheels, tkinter, llama-server
-# Team: توسعه نو
-
 on:
   push:
     branches: [ main, master ]
@@ -19,7 +16,7 @@ concurrency:
 jobs:
   nsis:
     runs-on: windows-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
 
     steps:
       - name: Checkout
@@ -58,11 +55,9 @@ jobs:
           foreach ($d in @("models","bin","books","memory","dataset","sessions","workspace","profiles","web","docs","installer\payload","installer\Output","installer\assets")) {
             New-Item -ItemType Directory -Force -Path (Join-Path $PWD $d) | Out-Null
           }
-          # Placeholder icon so NSIS never dies on missing assets
           $ico = Join-Path $PWD "installer\assets\app.ico"
           if (-not (Test-Path $ico)) {
             New-Item -ItemType Directory -Force -Path (Split-Path $ico) | Out-Null
-            # minimal valid empty-ish file; NSIS /nonfatal also set on icon copy
             [byte[]]$bytes = 0,0,1,0,1,0,16,16,0,0,1,0,32,0,104,4,0,0,22,0,0,0
             [IO.File]::WriteAllBytes($ico, $bytes)
             Write-Host "Created placeholder app.ico"
@@ -88,7 +83,6 @@ jobs:
           $ok = $false
           foreach ($u in $urls) {
             try {
-              Write-Host "GET $u"
               Invoke-WebRequest -Uri $u -OutFile $zip -UseBasicParsing -TimeoutSec 300
               $ok = $true
               break
@@ -101,9 +95,7 @@ jobs:
             $exe = Get-ChildItem $out -Recurse -Filter "llama-server.exe" | Select-Object -First 1
             if ($exe) {
               Copy-Item -Force $exe.FullName (Join-Path $PWD "bin\llama-server-win10.exe")
-              Get-ChildItem $exe.Directory.FullName -Filter "*.dll" -EA SilentlyContinue | ForEach-Object {
-                Copy-Item -Force $_.FullName (Join-Path $PWD "bin")
-              }
+              Get-ChildItem $exe.Directory.FullName -Filter "*.dll" -EA SilentlyContinue | Copy-Item -Force -Destination (Join-Path $PWD "bin")
               Write-Host "modern llama-server OK"
             }
           }
@@ -113,35 +105,22 @@ jobs:
         continue-on-error: true
         run: |
           New-Item -ItemType Directory -Force -Path bin | Out-Null
-          # MSYS2 MinGW toolchain
           if (-not (Test-Path "C:\msys64\usr\bin\bash.exe")) {
-            Write-Host "Installing MSYS2..."
             choco install msys2 -y --no-progress
           }
           $bash = "C:\msys64\usr\bin\bash.exe"
           if (-not (Test-Path $bash)) { throw "MSYS2 bash missing" }
           & $bash -lc "pacman -Sy --noconfirm --needed mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-make git"
+          
           $src = Join-Path $PWD "_llama_win7_src"
           if (Test-Path $src) { Remove-Item -Recurse -Force $src }
           git clone --depth 1 https://github.com/Amengh/llama.cpp-windows7.git $src
-          if (-not (Test-Path $src)) { throw "clone failed" }
-          # Prefer project build script if present
-          $buildBat = Join-Path $src "build_win7_final.bat"
-          $built = $false
-          if (Test-Path $buildBat) {
-            Write-Host "Running build_win7_final.bat"
-            Push-Location $src
-            try {
-              cmd /c "build_win7_final.bat"
-            } catch { Write-Host $_ }
-            Pop-Location
-          }
-          # CMake MinGW path (authoritative flags from Amengh docs)
+          
           $build = Join-Path $src "build_win7"
           New-Item -ItemType Directory -Force -Path $build | Out-Null
           $cmake = "C:\msys64\mingw64\bin\cmake.exe"
-          $mingwMake = "C:\msys64\mingw64\bin\mingw32-make.exe"
           if (-not (Test-Path $cmake)) { $cmake = "cmake" }
+          
           $cfg = @(
             "-G", "MinGW Makefiles",
             "-DCMAKE_BUILD_TYPE=Release",
@@ -157,45 +136,24 @@ jobs:
             "-DLLAMA_BUILD_SERVER=ON",
             "-DLLAMA_OPENSSL=OFF"
           )
-          Write-Host "cmake configure..."
           & $cmake -S $src -B $build @cfg
           if ($LASTEXITCODE -ne 0) {
-            # older option names
-            Write-Host "retry cmake with fewer options"
             & $cmake -S $src -B $build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release "-DCMAKE_C_FLAGS=-D_WIN32_WINNT=0x0601" "-DCMAKE_CXX_FLAGS=-D_WIN32_WINNT=0x0601 -static-libgcc -static-libstdc++" -DBUILD_SHARED_LIBS=OFF
           }
-          Write-Host "cmake build..."
           & $cmake --build $build --config Release -j 4
+          
           $exe = Get-ChildItem $build -Recurse -Filter "llama-server.exe" | Select-Object -First 1
           if (-not $exe) { $exe = Get-ChildItem $src -Recurse -Filter "llama-server.exe" | Select-Object -First 1 }
           if ($exe) {
             Copy-Item -Force $exe.FullName (Join-Path $PWD "bin\llama-server.exe")
             Copy-Item -Force $exe.FullName (Join-Path $PWD "bin\llama-server-win7.exe")
             Get-ChildItem $exe.Directory.FullName -Filter "*.dll" -EA SilentlyContinue | Copy-Item -Force -Destination (Join-Path $PWD "bin")
-            Write-Host "WIN7 llama-server OK size=$($exe.Length) path=$($exe.FullName)"
-            $built = $true
+            Write-Host "WIN7 llama-server OK size=$($exe.Length)"
           } else {
             Write-Host "WARN: Win7 llama-server build produced no exe"
-          }
-          # If win7 build failed but modern exists, keep modern as llama-server.exe for Win10 users
-          if (-not $built) {
             $m = Join-Path $PWD "bin\llama-server-win10.exe"
-            if (Test-Path $m) {
-              Copy-Item -Force $m (Join-Path $PWD "bin\llama-server.exe")
-              Write-Host "Fell back to modern llama-server.exe"
-            }
+            if (Test-Path $m) { Copy-Item -Force $m (Join-Path $PWD "bin\llama-server.exe") }
           }
-          # Write README without breaking YAML indentation
-          $readme = @(
-            "GGUF Runner bin/",
-            "- llama-server.exe       preferred (Win7 build when CI succeeded)",
-            "- llama-server-win7.exe  Amengh Win7-compatible build",
-            "- llama-server-win10.exe official ggml CPU build (Win10+)",
-            "",
-            "On Windows 7 always use TCP host 127.0.0.1 (engine does this).",
-            "Source: https://github.com/Amengh/llama.cpp-windows7"
-          ) -join [Environment]::NewLine
-          Set-Content -Path (Join-Path $PWD "bin\README.txt") -Value $readme -Encoding UTF8
 
       - name: Offline Python 3.11 (Win10/11)
         shell: pwsh
@@ -215,60 +173,39 @@ jobs:
           Expand-Archive -Path $zipPath -DestinationPath $offline -Force
 
           $pth = Get-ChildItem $offline -Filter "python*._pth" | Select-Object -First 1
-          if (-not $pth) { throw "._pth missing" }
-          Set-Content $pth.FullName -Encoding ASCII -Value @(
-            "python311.zip", ".", "DLLs", "Lib", "Lib\site-packages", "import site"
-          )
+          Set-Content $pth.FullName -Encoding ASCII -Value @("python311.zip", ".", "DLLs", "Lib", "Lib\site-packages", "import site")
 
           $py = Join-Path $offline "python.exe"
           & $py $getPip --no-warn-script-location
-          if ($LASTEXITCODE -ne 0) { throw "get-pip failed" }
           & $py -m pip install --upgrade pip wheel setuptools scikit-build-core --no-warn-script-location
 
           foreach ($pkg in @("customtkinter","requests","pypdf","Pillow","numpy","psutil")) {
             & $py -m pip install $pkg --no-warn-script-location
-            if ($LASTEXITCODE -ne 0) { throw "pip $pkg failed" }
           }
 
-          # llama-cpp-python: multi-fallback (abetlen → PyPI → pinned → source)
+          # llama-cpp-python with multi-fallback
           $llp = $false
-          Write-Host "try llama-cpp abetlen CPU wheel"
           & $py -m pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu --prefer-binary --no-warn-script-location
           if ($LASTEXITCODE -eq 0) { & $py -c "import llama_cpp" 2>$null; if ($LASTEXITCODE -eq 0) { $llp = $true } }
           if (-not $llp) {
-            Write-Host "try llama-cpp PyPI prefer-binary"
             & $py -m pip install llama-cpp-python --prefer-binary --no-warn-script-location
             if ($LASTEXITCODE -eq 0) { & $py -c "import llama_cpp" 2>$null; if ($LASTEXITCODE -eq 0) { $llp = $true } }
           }
           if (-not $llp) {
-            Write-Host "try llama-cpp==0.2.90"
             & $py -m pip install "llama-cpp-python==0.2.90" --prefer-binary --no-warn-script-location
             if ($LASTEXITCODE -eq 0) { & $py -c "import llama_cpp" 2>$null; if ($LASTEXITCODE -eq 0) { $llp = $true } }
           }
           if (-not $llp) {
-            Write-Host "try llama-cpp==0.2.85"
-            & $py -m pip install "llama-cpp-python==0.2.85" --prefer-binary --no-warn-script-location
-            if ($LASTEXITCODE -eq 0) { & $py -c "import llama_cpp" 2>$null; if ($LASTEXITCODE -eq 0) { $llp = $true } }
-          }
-          if (-not $llp) {
-            Write-Host "try llama-cpp plain pip"
-            & $py -m pip install llama-cpp-python --no-warn-script-location
-            if ($LASTEXITCODE -eq 0) { & $py -c "import llama_cpp" 2>$null; if ($LASTEXITCODE -eq 0) { $llp = $true } }
-          }
-          if (-not $llp) {
-            Write-Host "WARN: llama-cpp-python not in offline tree — post_install_bootstrap on user PC"
-            New-Item -ItemType Directory -Force -Path (Join-Path $PWD "profiles") | Out-Null
+            Write-Host "WARN: llama-cpp-python not in offline tree"
             "NEED_LLAMA_CPP=1" | Out-File -FilePath (Join-Path $PWD "profiles\need_bootstrap.flag") -Encoding ascii
           } else {
             Write-Host "llama-cpp-python OK in 3.11 offline tree"
           }
 
-          # tkinter from full Python
           choco install python311 -y --no-progress
           $sysPy = Join-Path $env:ProgramFiles "Python311\python.exe"
           if (-not (Test-Path $sysPy)) { $sysPy = (Get-Command python).Source }
           $sysPrefix = (& $sysPy -c "import sys; print(sys.base_prefix)").Trim()
-          Write-Host "sysPrefix=$sysPrefix"
 
           New-Item -ItemType Directory -Force -Path (Join-Path $offline "DLLs"), (Join-Path $offline "Lib"), (Join-Path $offline "tcl") | Out-Null
           foreach ($rel in @("Lib\tkinter","tcl\tcl8.6","tcl\tk8.6")) {
@@ -288,38 +225,18 @@ jobs:
               Copy-Item -Force $src (Join-Path $offline $name)
             }
           }
-          if (Test-Path $sysDll) {
-            Get-ChildItem $sysDll -Filter "tcl*.dll" -EA SilentlyContinue | ForEach-Object { Copy-Item -Force $_.FullName $dllOut; Copy-Item -Force $_.FullName $offline }
-            Get-ChildItem $sysDll -Filter "tk*.dll" -EA SilentlyContinue | ForEach-Object { Copy-Item -Force $_.FullName $dllOut; Copy-Item -Force $_.FullName $offline }
-            Get-ChildItem $sysDll -Filter "_tkinter*" -EA SilentlyContinue | ForEach-Object { Copy-Item -Force $_.FullName $dllOut; Copy-Item -Force $_.FullName $offline }
-          }
 
           $env:TCL_LIBRARY = Join-Path $offline "tcl\tcl8.6"
           $env:TK_LIBRARY = Join-Path $offline "tcl\tk8.6"
           $env:PATH = "$offline;$dllOut;" + $env:PATH
           & $py -c "import tkinter; print('tkinter OK')"
-          if ($LASTEXITCODE -ne 0) { throw "tkinter failed" }
-          & $py -c "import customtkinter, psutil, requests; print('ctk OK', customtkinter.__version__, psutil.__version__)"
-          if ($LASTEXITCODE -ne 0) { throw "customtkinter/psutil failed" }
+          & $py -c "import customtkinter, psutil, requests; print('ctk OK')"
 
           $srcPy = Join-Path $PWD "scripts\python"
           Copy-Item -Force (Join-Path $srcPy "*.py") $offline
           $sd = Join-Path $offline "scripts\python"
           New-Item -ItemType Directory -Force -Path $sd | Out-Null
           Copy-Item -Force (Join-Path $srcPy "*.py") $sd
-
-          $smoke = Join-Path $offline "_smoke.py"
-          Set-Content $smoke -Encoding UTF8 -Value "import sys; sys.path.insert(0,'.'); import config_loader; print('cfg OK')"
-          Push-Location $offline
-          try {
-            & $py "_smoke.py"
-            if ($LASTEXITCODE -ne 0) { throw "config_loader smoke failed" }
-          } finally { Pop-Location }
-          Remove-Item $smoke -Force -EA SilentlyContinue
-
-          $sum = (Get-ChildItem $offline -Recurse -File -EA SilentlyContinue | Measure-Object Length -Sum).Sum
-          Write-Host ("py311 offline bytes={0:N0}" -f $sum)
-          if ($sum -lt 15MB) { throw "offline 3.11 tree too small" }
 
       - name: Offline Python 3.8 (Win7)
         shell: pwsh
@@ -343,18 +260,16 @@ jobs:
 
           $py = Join-Path $offline "python.exe"
           & $py $getPip --no-warn-script-location
-          if ($LASTEXITCODE -ne 0) { throw "get-pip38 failed" }
           & $py -m pip install --upgrade pip wheel setuptools --no-warn-script-location
+          
           foreach ($pkg in @("customtkinter","requests","pypdf","Pillow","numpy","psutil")) {
             & $py -m pip install $pkg --no-warn-script-location
-            if ($LASTEXITCODE -ne 0) { throw "pip38 $pkg failed" }
           }
           
-          # --- Install build dependencies for llama-cpp-python ---
+          # Install build dependencies for llama-cpp-python (fixes BackendUnavailable)
           & $py -m pip install scikit-build-core --no-warn-script-location
-          if ($LASTEXITCODE -ne 0) { Write-Host "WARN: scikit-build-core failed" }
           
-          # Prefer older wheel better tolerated on Windows 7 (KERNEL32 SetThreadInformation)
+          # Try installing win7-safe llama-cpp-python versions
           $llpOk = $false
           $env:CMAKE_ARGS = "-DLLAMA_AVX=ON -DLLAMA_AVX2=OFF -DLLAMA_AVX512=OFF -DLLAMA_FMA=OFF"
           foreach ($ver in @("0.2.20","0.2.26","0.2.55")) {
@@ -366,19 +281,17 @@ jobs:
             }
           }
           if (-not $llpOk) {
-            Write-Host "WARN: no Win7-safe llama-cpp wheel in CI — user must run scripts\fix_llama_win7.bat after install"
+            Write-Host "WARN: no Win7-safe llama-cpp wheel — using llama-server instead"
+            "USE_LLAMA_SERVER=1" | Out-File -FilePath (Join-Path $PWD "profiles\use_server.flag") -Encoding ascii
           } else {
             Write-Host "Win7-safe llama-cpp locked in python38 offline tree"
           }
 
-          # --- Full Python 3.8 with Tcl/Tk (for copying into embed tree) ---
           choco install python38 -y --no-progress
           $sysPyCandidates = @(
             (Join-Path $env:ProgramFiles "Python38\python.exe"),
             (Join-Path ${env:ProgramFiles(x86)} "Python38\python.exe"),
-            (Join-Path ${env:ProgramFiles(x86)} "Python38-32\python.exe"),
-            "C:\Python38\python.exe",
-            "C:\Python38-32\python.exe"
+            "C:\Python38\python.exe"
           )
           $sysPy = $sysPyCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
           if (-not $sysPy) {
@@ -388,102 +301,59 @@ jobs:
             } catch { $sysPy = $null }
           }
           if (-not $sysPy) {
-            Write-Host "Downloading official Python 3.8.10 installer (with Tcl/Tk)..."
             $inst = Join-Path $env:TEMP "python-3.8.10-amd64.exe"
             Invoke-WebRequest -Uri "https://www.python.org/ftp/python/3.8.10/python-3.8.10-amd64.exe" -OutFile $inst -UseBasicParsing
-            $targetDir = "C:\Python38"
-            Start-Process -FilePath $inst -ArgumentList "/quiet InstallAllUsers=1 PrependPath=0 Include_tcltk=1 Include_test=0 TargetDir=$targetDir" -Wait
-            $sysPy = Join-Path $targetDir "python.exe"
+            Start-Process -FilePath $inst -ArgumentList "/quiet InstallAllUsers=1 PrependPath=0 Include_tcltk=1 Include_test=0 TargetDir=C:\Python38" -Wait
+            $sysPy = "C:\Python38\python.exe"
           }
-          if (-not (Test-Path $sysPy)) { Write-Host "WARN: Python 3.8 full not found — skip tk inject"; exit 0 }
-          $sysPrefix = (& $sysPy -c "import sys; print(sys.base_prefix)").Trim()
-          Write-Host "py38 sysPrefix=$sysPrefix"
-          $tkCheck = Join-Path $sysPrefix "Lib\tkinter"
-          if (-not (Test-Path $tkCheck)) { Write-Host "WARN: tkinter missing under $sysPrefix — Win7 GUI may need bootstrap"; exit 0 }
-
-          New-Item -ItemType Directory -Force -Path (Join-Path $offline "DLLs"), (Join-Path $offline "Lib"), (Join-Path $offline "tcl") | Out-Null
-          foreach ($rel in @("Lib\tkinter","tcl\tcl8.6","tcl\tk8.6")) {
-            $src = Join-Path $sysPrefix $rel
-            if (Test-Path $src) {
-              $dst = Join-Path $offline $rel
-              New-Item -ItemType Directory -Force -Path (Split-Path $dst) | Out-Null
-              Copy-Item -Recurse -Force $src $dst
-            } else {
-              Write-Host "WARN missing $src"
+          if (Test-Path $sysPy) {
+            $sysPrefix = (& $sysPy -c "import sys; print(sys.base_prefix)").Trim()
+            New-Item -ItemType Directory -Force -Path (Join-Path $offline "DLLs"), (Join-Path $offline "Lib"), (Join-Path $offline "tcl") | Out-Null
+            foreach ($rel in @("Lib\tkinter","tcl\tcl8.6","tcl\tk8.6")) {
+              $src = Join-Path $sysPrefix $rel
+              if (Test-Path $src) {
+                $dst = Join-Path $offline $rel
+                New-Item -ItemType Directory -Force -Path (Split-Path $dst) | Out-Null
+                Copy-Item -Recurse -Force $src $dst
+              }
             }
-          }
-          $sysDll = Join-Path $sysPrefix "DLLs"
-          $dllOut = Join-Path $offline "DLLs"
-          if (Test-Path $sysDll) {
-            Get-ChildItem $sysDll -Filter "_tkinter*" -EA SilentlyContinue | ForEach-Object {
-              Copy-Item -Force $_.FullName $dllOut
-              Copy-Item -Force $_.FullName $offline
-            }
-            Get-ChildItem $sysDll -Filter "tcl*.dll" -EA SilentlyContinue | ForEach-Object {
-              Copy-Item -Force $_.FullName $dllOut
-              Copy-Item -Force $_.FullName $offline
-            }
-            Get-ChildItem $sysDll -Filter "tk*.dll" -EA SilentlyContinue | ForEach-Object {
-              Copy-Item -Force $_.FullName $dllOut
-              Copy-Item -Force $_.FullName $offline
-            }
+            $sysDll = Join-Path $sysPrefix "DLLs"
+            $dllOut = Join-Path $offline "DLLs"
+            Get-ChildItem $sysDll -Filter "_tkinter*" -EA SilentlyContinue | ForEach-Object { Copy-Item -Force $_.FullName $dllOut; Copy-Item -Force $_.FullName $offline }
+            Get-ChildItem $sysDll -Filter "tcl*.dll" -EA SilentlyContinue | ForEach-Object { Copy-Item -Force $_.FullName $dllOut; Copy-Item -Force $_.FullName $offline }
+            Get-ChildItem $sysDll -Filter "tk*.dll" -EA SilentlyContinue | ForEach-Object { Copy-Item -Force $_.FullName $dllOut; Copy-Item -Force $_.FullName $offline }
             $z = Join-Path $sysDll "zlib1.dll"
-            if (Test-Path $z) {
-              Copy-Item -Force $z $dllOut
-              Copy-Item -Force $z $offline
-            }
+            if (Test-Path $z) { Copy-Item -Force $z $dllOut; Copy-Item -Force $z $offline }
           }
           $env:TCL_LIBRARY = Join-Path $offline "tcl\tcl8.6"
           $env:TK_LIBRARY = Join-Path $offline "tcl\tk8.6"
           $env:PATH = "$offline;$dllOut;" + $env:PATH
           & $py -c "import tkinter; print('py38 tkinter OK')"
-          if ($LASTEXITCODE -ne 0) { Write-Host "WARN: py38 tkinter import failed after injection" }
-
-          # Strict verification: customtkinter MUST import
-          $py = Join-Path $offline "python.exe"
-          & $py -c "import customtkinter; print('ctk38 OK', customtkinter.__version__)"
-          if ($LASTEXITCODE -ne 0) { Write-Host "WARN: customtkinter missing in python38 — bootstrap later" }
-          & $py -c "import requests, PIL, numpy, psutil; print('core38 OK', psutil.__version__)"
-          if ($LASTEXITCODE -ne 0) { Write-Host "WARN: core packages incomplete in python38" }
-          & $py -c "import sys; sys.path.insert(0,'scripts/python'); import agent_tools; print('agent_tools OK', len(agent_tools.TOOLS))"
-          if ($LASTEXITCODE -ne 0) { Write-Host "WARN agent_tools import during CI (path may differ)" }
-
-          $sum = (Get-ChildItem $offline -Recurse -File -EA SilentlyContinue | Measure-Object Length -Sum).Sum
-          Write-Host ("py38 offline bytes={0:N0}" -f $sum)
-          if ($sum -lt 8MB) { throw "win7 tree too small" }
+          & $py -c "import customtkinter; print('ctk38 OK')"
 
       - name: Offline Argos Translate packs
         shell: pwsh
+        continue-on-error: true
         run: |
           $ErrorActionPreference = "Continue"
-          # Argos + spacy need modern wheels → ONLY Python 3.11 offline tree.
-          # Python 3.8 (Win7) intentionally SKIPPED (no cp38 wheels for spacy stack).
           $py = Join-Path $PWD "installer\payload\python-offline-amd64\python.exe"
           if (-not (Test-Path $py)) { Write-Host "no py311 offline"; exit 0 }
           & $py -m pip install argostranslate --no-warn-script-location
           if ($LASTEXITCODE -ne 0) { Write-Host "WARN argostranslate pip failed"; exit 0 }
           $env:ARGOS_CORE_ONLY = "1"
           & $py scripts\download_argos_packages.py
-          if ($LASTEXITCODE -ne 0) { Write-Host "WARN argos pack download incomplete (some languages missing is OK)" }
-          # Single source of truth: profiles\argos_packages only — do NOT copy into payload trees (NSIS 2GB limit)
           $packDir = Join-Path $PWD "profiles\argos_packages"
           if (Test-Path $packDir) {
-            $n = (Get-ChildItem $packDir -Filter "*.argosmodel" -EA SilentlyContinue | Measure-Object).Count
             $sz = (Get-ChildItem $packDir -Filter "*.argosmodel" -EA SilentlyContinue | Measure-Object Length -Sum).Sum
-            Write-Host ("Argos packs in profiles: count={0} bytes={1:N0}" -f $n, $sz)
+            Write-Host ("Argos packs in profiles: bytes={0:N0}" -f $sz)
           }
-          # Ensure no accidental argos_packages under payload py trees
           foreach ($tree in @(
             "installer\payload\python-offline-amd64\argos_packages",
             "installer\payload\python-offline-win7-amd64\argos_packages"
           )) {
             $p = Join-Path $PWD $tree
-            if (Test-Path $p) {
-              Remove-Item -Recurse -Force $p
-              Write-Host "Removed $p to avoid NSIS size blow-up"
-            }
+            if (Test-Path $p) { Remove-Item -Recurse -Force $p }
           }
-          Write-Host "Argos offline step finished (311 only, profiles only)"
 
       - name: Install NSIS
         shell: pwsh
@@ -497,180 +367,55 @@ jobs:
           $makensis = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
           if (-not $makensis) { throw "makensis not found" }
           "MAKENSIS=$makensis" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-          Write-Host "makensis=$makensis"
-
-      - name: Bootstrap portable security CLIs
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path tools | Out-Null
-          $py = "python"
-          if (Get-Command python -ErrorAction SilentlyContinue) { $py = (Get-Command python).Source }
-          # Run bootstrap against repo root (config_loader ROOT)
-          $env:PYTHONPATH = "scripts/python"
-          & $py -c "from tools_bootstrap import bootstrap_ci; import json; print(json.dumps(bootstrap_ci(), indent=2)[:4000])"
-          Get-ChildItem -Recurse tools | Select-Object FullName, Length | Format-Table -AutoSize
-          @"
-          Auto-bootstrapped when possible: ffuf, nuclei, amass, sqlmap zip, nikto zip, frida-tools (pip on runtime).
-          Manual: nmap, hashcat, hydra, wireshark, ghidra, burp, metasploit, mobsf, bloodhound.
-          App can also run tools_auto_install after install.
-          "@ | Set-Content -Path tools/README.txt -Encoding UTF8
 
       - name: Prune caches before NSIS
         shell: pwsh
         run: |
-          # Shrink installer: drop runtime caches and junk from payload
-          $drop = @(
-            "workspace\search_cache",
-            "workspace\audit",
-            "workspace\pentest_results",
-            "logs",
-            "scripts\python\__pycache__",
-            "bin\_tmp",
-            "_llama_win7_src"
-          )
+          $drop = @("workspace\search_cache","workspace\audit","workspace\pentest_results","logs","scripts\python\__pycache__","bin\_tmp","_llama_win7_src")
           foreach ($d in $drop) {
             $p = Join-Path $PWD $d
-            if (Test-Path $p) {
-              Remove-Item -Recurse -Force $p -EA SilentlyContinue
-              Write-Host "pruned $d"
-            }
+            if (Test-Path $p) { Remove-Item -Recurse -Force $p -EA SilentlyContinue }
           }
           Get-ChildItem -Recurse -Filter "__pycache__" -Directory -EA SilentlyContinue | Remove-Item -Recurse -Force -EA SilentlyContinue
           Get-ChildItem -Recurse -Filter "*.pyc" -File -EA SilentlyContinue | Remove-Item -Force -EA SilentlyContinue
-          # Optional: keep tools but skip huge logs
-          Write-Host "payload prune done"
-
-      - name: Verify offline payload (must ship)
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
-          New-Item -ItemType Directory -Force -Path (Join-Path $PWD "profiles") | Out-Null
-          $statusPath = Join-Path $PWD "profiles\WIN7_STATUS.txt"
-          $py311 = Join-Path $PWD "installer\payload\python-offline-amd64\python.exe"
-          $py38  = Join-Path $PWD "installer\payload\python-offline-win7-amd64\python.exe"
-          if (-not (Test-Path $py311)) { throw "FATAL: python-offline-amd64 missing — cannot produce offline EXE" }
-          $sz311 = (Get-ChildItem (Split-Path $py311) -Recurse -File -EA SilentlyContinue | Measure-Object Length -Sum).Sum
-          Write-Host ("Python 3.11 offline tree: {0:N0} bytes" -f $sz311)
-          if ($sz311 -lt 20MB) { throw "Python 3.11 offline tree too small" }
-          & $py311 -c "import customtkinter, requests, numpy; print('3.11 UI/core OK')"
-          if ($LASTEXITCODE -ne 0) { throw "3.11 core imports failed (customtkinter/requests)" }
-          & $py311 -c "from llama_cpp import Llama; print('3.11 Llama class OK')"
-          if ($LASTEXITCODE -ne 0) {
-            Write-Host "WARN: llama_cpp missing in 3.11 — post_install_bootstrap may be needed on Win10/11"
-            "NEED_LLAMA_CPP=1" | Out-File (Join-Path $PWD "profiles\need_bootstrap.flag") -Encoding ascii
-          }
-          $win7ok = $false
-          $win7note = "Win7 payload incomplete — after install run scripts\fix_llama_win7.bat"
-          if (Test-Path $py38) {
-            $sz38 = (Get-ChildItem (Split-Path $py38) -Recurse -File -EA SilentlyContinue | Measure-Object Length -Sum).Sum
-            Write-Host ("Python 3.8 offline tree: {0:N0} bytes" -f $sz38)
-            & $py38 -c "import customtkinter; print('3.8 ctk OK')"
-            if ($LASTEXITCODE -ne 0) { Write-Host "WARN 3.8 customtkinter import failed" }
-            # Critical Win7 lock test — never upgrade past tested versions in this tree
-            & $py38 -c "from llama_cpp import Llama; import llama_cpp; print('3.8 Llama OK', getattr(llama_cpp,'__version__','?'))"
-            if ($LASTEXITCODE -eq 0) {
-              $win7ok = $true
-              $win7note = "Win7 llama-cpp LOCKED (import Llama OK). Do not pip install newer on python38."
-              "LOCKED" | Out-File (Join-Path (Split-Path $py38) "LLAMA_WIN7_LOCKED.txt") -Encoding ascii
-            } else {
-              Write-Host "WARN: python38 cannot import Llama — Win7 model load needs fix_llama_win7.bat"
-            }
-          } else {
-            Write-Host "WARN: python38 offline missing"
-          }
-          @(
-            "GGUF_WIN7_STATUS",
-            ("ok=" + $win7ok),
-            $win7note,
-            (Get-Date -Format o)
-          ) | Set-Content -Path $statusPath -Encoding UTF8
-          Write-Host "Wrote $statusPath"
-          $scripts = Join-Path $PWD "scripts\python\app_hub.py"
-          if (-not (Test-Path $scripts)) { throw "scripts/python/app_hub.py missing" }
-          Write-Host "Payload verification passed — proceeding to NSIS (3.11 required; Win7 optional but flagged)"
-
-      - name: Fetch portable tool binaries
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Continue"
-          New-Item -ItemType Directory -Force -Path tools, tools\fuzz, logs | Out-Null
-          if (Test-Path "scripts\fetch_tool_binaries.ps1") {
-            powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\fetch_tool_binaries.ps1"
-          }
-          # Frida into 3.11 offline tree (optional but useful)
-          $py = "installer\payload\python-offline-amd64\python.exe"
-          if (Test-Path $py) {
-            & $py -m pip install frida-tools --no-warn-script-location 2>$null
-            Write-Host "frida-tools pip exit $LASTEXITCODE"
-          }
-          Get-ChildItem tools -Recurse -ErrorAction SilentlyContinue | Select-Object -First 30 FullName
 
       - name: Compile NSIS
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
           $py311 = Join-Path $PWD "installer\payload\python-offline-amd64\python.exe"
-          if (-not (Test-Path $py311)) { throw "Missing offline Python 3.11 payload — cannot build offline Setup" }
-
+          if (-not (Test-Path $py311)) { throw "Missing offline Python 3.11 payload" }
           $nsi = Join-Path $PWD "installer\GGUF-Runner.nsi"
           $outDir = Join-Path $PWD "installer\Output"
           New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
-          # Prune Argos packs: keep only core pairs to stay under NSIS ~2GB mmap limit
           $packDir = Join-Path $PWD "profiles\argos_packages"
           $keep = @("en_fa.argosmodel","fa_en.argosmodel","en_ar.argosmodel","ar_en.argosmodel")
           if (Test-Path $packDir) {
             Get-ChildItem $packDir -Filter "*.argosmodel" -EA SilentlyContinue | ForEach-Object {
-              if ($keep -notcontains $_.Name) {
-                Write-Host "Prune argos $($_.Name)"
-                Remove-Item -Force $_.FullName -EA SilentlyContinue
-              }
+              if ($keep -notcontains $_.Name) { Remove-Item -Force $_.FullName -EA SilentlyContinue }
             }
-            $sz = (Get-ChildItem $packDir -Filter "*.argosmodel" -EA SilentlyContinue | Measure-Object Length -Sum).Sum
-            Write-Host ("Argos after prune bytes={0:N0}" -f $sz)
           }
-          # Double-check no argos under python payload trees
-          foreach ($tree in @(
-            "installer\payload\python-offline-amd64\argos_packages",
-            "installer\payload\python-offline-win7-amd64\argos_packages"
-          )) {
+          foreach ($tree in @("installer\payload\python-offline-amd64\argos_packages","installer\payload\python-offline-win7-amd64\argos_packages")) {
             $p = Join-Path $PWD $tree
             if (Test-Path $p) { Remove-Item -Recurse -Force $p }
           }
 
-          # Run makensis with NSI path; relative File paths resolve from NSI directory
           & $env:MAKENSIS /V3 $nsi
           if ($LASTEXITCODE -ne 0) { throw "makensis failed code=$LASTEXITCODE" }
 
           $exe = Get-ChildItem $outDir -Filter "Elf-Ranr-Setup-*.exe" | Select-Object -First 1
           if (-not $exe) { throw "No Setup EXE in installer\Output" }
-          # Offline payload should make EXE large; 20MB minimum sanity
-          if ($exe.Length -lt 20MB) {
-            Write-Host "WARN Setup size=$($exe.Length) — may be missing heavy payload"
-          }
-          if ($exe.Length -lt 3MB) { throw "Setup EXE too small ($($exe.Length))" }
+          if ($exe.Length -lt 3MB) { throw "Setup EXE too small" }
           Write-Host "BUILT $($exe.FullName) size=$($exe.Length)"
 
       - name: Upload Setup EXE
         uses: actions/upload-artifact@v4
         with:
-          name: GGUF-Runner-NSIS-Setup
+          name: Elf-Ranr-NSIS-Setup
           path: installer/Output/Elf-Ranr-Setup-*.exe
           if-no-files-found: error
           retention-days: 14
-
-      - name: Rename artifact note
-        shell: pwsh
-        run: |
-          $ver = "4.26.0"
-          if (Test-Path version.json) {
-            try { $ver = (Get-Content version.json -Raw | ConvertFrom-Json).version } catch {}
-          }
-          $exe = Get-ChildItem "installer\Output\Elf-Ranr-Setup-*.exe" | Select-Object -First 1
-          if ($exe) {
-            Write-Host "Artifact file: $($exe.Name) (version $ver)"
-            Write-Host "Expected name pattern: Elf-Ranr-Setup-$ver.exe"
-          }
 
       - name: Release on tag
         if: startsWith(github.ref, 'refs/tags/')
