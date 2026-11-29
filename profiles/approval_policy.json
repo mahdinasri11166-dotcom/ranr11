@@ -1,0 +1,36 @@
+{
+ "profile": "safe",
+ "default": "REQUIRE_APPROVAL",
+ "tools": {
+ "list_dir": "ALLOW",
+ "read_file": "ALLOW",
+ "web_search": "ALLOW",
+ "osint_quick": "ALLOW",
+ "todo_plan": "ALLOW"
+ },
+ "blocked_tools": [],
+ "require_approval_for_all": false,
+ "elevated_mode": false,
+ "unrestricted_tools": false,
+ "browser_allow_suffixes": [],
+ "require_approval": [
+ "shell_exec",
+ "write_file",
+ "delete_file",
+ "run_nmap",
+ "run_sqlmap",
+ "run_nuclei",
+ "run_nikto",
+ "browser_click",
+ "browser_type",
+ "winafl_run",
+ "deepzero_run",
+ "snafuzz_run",
+ "aflpp_run",
+ "frida_run",
+ "syzkaller_run",
+ "ghidra_analyze",
+ "mobsf_scan"
+ ],
+ "notes": "4.26 Safe default — Power mode only via explicit switch in Agent page"
+}

@@ -1,0 +1,16 @@
+{
+ "profile": "power",
+ "default": "ALLOW",
+ "tools": {},
+ "blocked_tools": [],
+ "require_approval_for_all": false,
+ "elevated_mode": true,
+ "unrestricted_tools": true,
+ "require_approval": [
+ "run_nmap",
+ "run_sqlmap",
+ "run_nuclei",
+ "run_nikto"
+ ],
+ "notes": "Power profile — copy over approval_policy.json only when user enables Power mode"
+}

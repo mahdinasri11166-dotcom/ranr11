@@ -1,0 +1,7 @@
+{
+ "provider": "openai",
+ "model": "",
+ "api_key": "",
+ "base_url": "",
+ "note": "Set api_key locally or use env: OPENAI_API_KEY / XAI_API_KEY / DEEPSEEK_API_KEY / GEMINI_API_KEY"
+}
