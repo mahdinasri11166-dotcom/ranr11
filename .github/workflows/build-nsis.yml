@@ -349,6 +349,11 @@ jobs:
             & $py -m pip install $pkg --no-warn-script-location
             if ($LASTEXITCODE -ne 0) { throw "pip38 $pkg failed" }
           }
+          
+          # --- Install build dependencies for llama-cpp-python ---
+          & $py -m pip install scikit-build-core --no-warn-script-location
+          if ($LASTEXITCODE -ne 0) { Write-Host "WARN: scikit-build-core failed" }
+          
           # Prefer older wheel better tolerated on Windows 7 (KERNEL32 SetThreadInformation)
           $llpOk = $false
           $env:CMAKE_ARGS = "-DLLAMA_AVX=ON -DLLAMA_AVX2=OFF -DLLAMA_AVX512=OFF -DLLAMA_FMA=OFF"
