@@ -1,8 +1,5 @@
 name: Build NSIS Setup EXE (Full Offline Win7-11)
 
-# Offline installer: embed Python 3.11 + 3.8, wheels, tkinter, llama-server
-# Team: توسعه نو
-
 on:
   push:
     branches: [ main, master ]
@@ -334,29 +331,57 @@ jobs:
           & $py -c "import tkinter; print('py38 tkinter OK')"
           & $py -c "import customtkinter; print('ctk38 OK')"
 
-      - name: Offline Argos Translate packs
+      - name: Download Argos model files directly (no heavy deps)
         shell: pwsh
-        continue-on-error: true
         run: |
-          $ErrorActionPreference = "Continue"
-          $py = Join-Path $PWD "installer\payload\python-offline-amd64\python.exe"
-          if (-not (Test-Path $py)) { Write-Host "no py311 offline"; exit 0 }
-          & $py -m pip install argostranslate --no-warn-script-location
-          if ($LASTEXITCODE -ne 0) { Write-Host "WARN argostranslate pip failed"; exit 0 }
-          $env:ARGOS_CORE_ONLY = "1"
-          & $py scripts\download_argos_packages.py
-          $packDir = Join-Path $PWD "profiles\argos_packages"
-          if (Test-Path $packDir) {
-            $sz = (Get-ChildItem $packDir -Filter "*.argosmodel" -EA SilentlyContinue | Measure-Object Length -Sum).Sum
-            Write-Host ("Argos packs in profiles: bytes={0:N0}" -f $sz)
+          $ErrorActionPreference = "Stop"
+          $outDir = Join-Path $PWD "profiles\argos_packages"
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+          
+          # Core language pairs (en-fa, fa-en, en-ar, ar-en)
+          $pairs = @(
+            @{ From="en"; To="fa" },
+            @{ From="fa"; To="en" },
+            @{ From="en"; To="ar" },
+            @{ From="ar"; To="en" }
+          )
+          
+          foreach ($pair in $pairs) {
+            $from = $pair.From
+            $to = $pair.To
+            $fileName = "$from`_$to.argosmodel"
+            $dest = Join-Path $outDir $fileName
+            if (Test-Path $dest) {
+              Write-Host "SKIP $fileName (already exists)"
+              continue
+            }
+            # Try multiple mirrors
+            $urls = @(
+              "https://github.com/argosopentech/argospm-index/releases/download/v1.0.0/$fileName",
+              "https://huggingface.co/argosopentech/argos-translate-models/resolve/main/$fileName"
+            )
+            $ok = $false
+            foreach ($url in $urls) {
+              try {
+                Write-Host "GET $url"
+                Invoke-WebRequest -Uri $url -OutFile $dest -UseBasicParsing -TimeoutSec 300
+                if ((Get-Item $dest).Length -gt 1MB) {
+                  Write-Host " OK $fileName ($((Get-Item $dest).Length) bytes)"
+                  $ok = $true
+                  break
+                }
+              } catch {
+                Write-Host " WARN: $($_.Exception.Message)"
+              }
+            }
+            if (-not $ok) {
+              Write-Host " FAIL $fileName (no mirror worked)"
+            }
           }
-          foreach ($tree in @(
-            "installer\payload\python-offline-amd64\argos_packages",
-            "installer\payload\python-offline-win7-amd64\argos_packages"
-          )) {
-            $p = Join-Path $PWD $tree
-            if (Test-Path $p) { Remove-Item -Recurse -Force $p }
-          }
+          
+          $count = (Get-ChildItem $outDir -Filter "*.argosmodel" -EA SilentlyContinue | Measure-Object).Count
+          $size = (Get-ChildItem $outDir -Filter "*.argosmodel" -EA SilentlyContinue | Measure-Object Length -Sum).Sum
+          Write-Host ("Downloaded {0} argos models, total {1:N0} bytes" -f $count, $size)
 
       - name: Install NSIS
         shell: pwsh
@@ -391,18 +416,6 @@ jobs:
           $nsi = Join-Path $PWD "installer\GGUF-Runner.nsi"
           $outDir = Join-Path $PWD "installer\Output"
           New-Item -ItemType Directory -Force -Path $outDir | Out-Null
-
-          $packDir = Join-Path $PWD "profiles\argos_packages"
-          $keep = @("en_fa.argosmodel","fa_en.argosmodel","en_ar.argosmodel","ar_en.argosmodel")
-          if (Test-Path $packDir) {
-            Get-ChildItem $packDir -Filter "*.argosmodel" -EA SilentlyContinue | ForEach-Object {
-              if ($keep -notcontains $_.Name) { Remove-Item -Force $_.FullName -EA SilentlyContinue }
-            }
-          }
-          foreach ($tree in @("installer\payload\python-offline-amd64\argos_packages","installer\payload\python-offline-win7-amd64\argos_packages")) {
-            $p = Join-Path $PWD $tree
-            if (Test-Path $p) { Remove-Item -Recurse -Force $p }
-          }
 
           & $env:MAKENSIS /V3 $nsi
           if ($LASTEXITCODE -ne 0) { throw "makensis failed code=$LASTEXITCODE" }
